@@ -31,10 +31,18 @@ function Counter(){ // component
   // {
   //   setCount(0);
   // }
-
+ console.log("counter");
   useEffect(function(){
-   setInterval(function(){
+    console.log("on mount");
+   let clock= setInterval(function(){
+    console.log("from inside interval");
     setCount(count=>count+1);  },1000)
+
+    return function()
+    {
+      console.log("on unmount");
+      clearInterval(clock)
+    }
   },[]);
 
 
